@@ -1,156 +1,161 @@
 import 'package:flutter/material.dart';
 
 void main() {
-  runApp( MyApp());
+  runApp(const MainApp());
 }
 
-class MyApp extends StatefulWidget {
-   MyApp({super.key});
+class MainApp extends StatefulWidget {
+  const MainApp({super.key});
 
   @override
-  State<MyApp> createState() => _MainAppState();
+  State<MainApp> createState() => _MainAppState();
 }
 
-class _MainAppState extends State<MyApp> {
-   double size =0;
+class _MainAppState extends State<MainApp> {
+  double size = 0;
 
-   String inputvalue = "";
-   String Calculatedvalue = "";
-   String operator = "";
+  String inputvalue = "";
+  String calculatedvalue = "";
+  String operator = "";
 
   @override
   Widget build(BuildContext context) {
+    size = MediaQuery.of(context).size.width / 5;
 
-     size =MediaQuery.of(context).size.width / 15;
-
-
-   
-
-
-
-    return  MaterialApp(
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
       home: Scaffold(
         backgroundColor: Colors.black,
-        body: Column(
-          children: [
-            Container(
-              alignment: Alignment.bottomRight,
-              child: Text(
-                inputvalue,
-                style: TextStyle(color: Colors.white,fontSize: 100),
+        body: SafeArea(
+          child: Column(
+            children: [
+              Expanded(
+                child: Container(
+                  width: double.infinity,
+                  padding: const EdgeInsets.all(20),
+                  alignment: Alignment.bottomRight,
+                  child: Text(
+                    inputvalue.isEmpty ? "0" : inputvalue,
+                    style: const TextStyle(
+                      color: Colors.white,
+                      fontSize: 60,
+                    ),
+                  ),
+                ),
               ),
-            ),
-            Column(
-              children: [
-                Row(
-                  children: [
-                    calcButton("7",Colors.white38),
-                    calcButton("8",Colors.white38),
-                    calcButton("9",Colors.white38),
-                    calcButton("/",Colors.orange),
-                    
 
-                  ],
-                ),
-                Row(
-                  children: [
-                    calcButton("4",Colors.white38),
-                    calcButton("5",Colors.white38),
-                    calcButton("6",Colors.white38),
-                    calcButton("*",Colors.orange),
-                    
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                children: [
+                  calcButton("7", Colors.white38),
+                  calcButton("8", Colors.white38),
+                  calcButton("9", Colors.white38),
+                  calcButton("/", Colors.orange),
+                ],
+              ),
 
-                  ],
-                ),
-                Row(
-                  children: [
-                    calcButton("1",Colors.white38),
-                    calcButton("2",Colors.white38),
-                    calcButton("3",Colors.white38),
-                    calcButton("-",Colors.orange),
-                    
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                children: [
+                  calcButton("4", Colors.white38),
+                  calcButton("5", Colors.white38),
+                  calcButton("6", Colors.white38),
+                  calcButton("*", Colors.orange),
+                ],
+              ),
 
-                  ],
-                ),
-                Row(
-                  children: [
-                    calcButton("0",Colors.white38),
-                    calcButton(".",Colors.white38),
-                    calcButton("=",Colors.orange),
-                    calcButton("+",Colors.orange),
-                    
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                children: [
+                  calcButton("1", Colors.white38),
+                  calcButton("2", Colors.white38),
+                  calcButton("3", Colors.white38),
+                  calcButton("-", Colors.orange),
+                ],
+              ),
 
-                  ],
-                )
-              ],
-            ),
-            calcButton("Clear",Colors.black)
-          ],
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                children: [
+                  calcButton("0", Colors.white38),
+                  calcButton(".", Colors.white38),
+                  calcButton("=", Colors.orange),
+                  calcButton("+", Colors.orange),
+                ],
+              ),
+
+              const SizedBox(height: 15),
+
+              calcButton("Clear", Colors.red),
+
+              const SizedBox(height: 20),
+            ],
+          ),
         ),
       ),
     );
   }
 
-  Widget calcButton(String text,Color bgColor){
+  Widget calcButton(String text, Color bgColor) {
     return InkWell(
-      onTap: (){
-        if(text == "Clear"){
+      onTap: () {
+        if (text == "Clear") {
           setState(() {
-            inputvalue ="";
-            Calculatedvalue ="";
-            operator ="";
+            inputvalue = "";
+            calculatedvalue = "";
+            operator = "";
           });
-        }
-        else if(text == "+" || text == "-" || text == "*" || text == "/"){
+        } else if (text == "+" ||
+            text == "-" ||
+            text == "*" ||
+            text == "/") {
           setState(() {
             operator = text;
-            Calculatedvalue = inputvalue;
+            calculatedvalue = inputvalue;
             inputvalue = "";
           });
-        }
-        else if(text == "="){
+        } else if (text == "=") {
+          if (calculatedvalue.isNotEmpty && inputvalue.isNotEmpty) {
+            double first = double.parse(calculatedvalue);
+            double second = double.parse(inputvalue);
+
+            setState(() {
+              if (operator == "+") {
+                inputvalue = (first + second).toString();
+              } else if (operator == "-") {
+                inputvalue = (first - second).toString();
+              } else if (operator == "*") {
+                inputvalue = (first * second).toString();
+              } else if (operator == "/") {
+                inputvalue = (first / second).toString();
+              }
+            });
+          }
+        } else {
           setState(() {
-
-            double calc =double.parse(Calculatedvalue);
-            double input =double.parse(inputvalue);
-
-            if (operator == "+"){
-              inputvalue = (calc +input).toString();
-            }
-            else if (operator == "-"){
-              inputvalue = (calc -input).toString();
-            }
-            else if (operator == "*"){
-              inputvalue = (calc *input).toString();
-            }
-            else if (operator == "/"){
-              inputvalue = (calc /input).toString();
-            }
+            inputvalue += text;
           });
         }
-        else{
-          setState(() {
-          inputvalue = inputvalue + text;
-          
-        });
-
-        }
-        
       },
       child: Container(
-                        decoration: BoxDecoration(
-                          color: bgColor,
-                          borderRadius: BorderRadius.circular(100),
-                        ),
-                        margin: EdgeInsets.all(10),
-                        height: size,
-                        width: size,
-                        alignment: Alignment.center,
-                        child:  Text(
-                          text, 
-                          style: TextStyle(color: Colors.white,fontSize: 30),
-                          ),
-                      ),
+        margin: const EdgeInsets.all(8),
+        height: text == "Clear" ? 60 : size,
+        width: text == "Clear"
+            ? MediaQuery.of(context).size.width - 30
+            : size,
+        alignment: Alignment.center,
+        decoration: BoxDecoration(
+          color: bgColor,
+          borderRadius: BorderRadius.circular(100),
+        ),
+        child: Text(
+          text,
+          style: const TextStyle(
+            color: Colors.white,
+            fontSize: 30,
+          ),
+        ),
+      ),
     );
   }
 }
