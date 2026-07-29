@@ -1,22 +1,15 @@
 import 'package:flutter/material.dart';
-import 'screens/home_page.dart';
+import 'package:pixel_paper/wallpaper.dart';
 
-void main() {
-  runApp(const CurrencyConverterApp());
-}
+void main() => runApp(new MyApp());
 
-class CurrencyConverterApp extends StatelessWidget {
-  const CurrencyConverterApp({super.key});
-
+class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      title: 'Currency Converter',
-      theme: ThemeData(
-        primarySwatch: Colors.blue,
-      ),
-      home: const HomePage(),
+      theme: ThemeData(brightness: Brightness.dark),
+      home: Wallpaper(),
     );
   }
 }
